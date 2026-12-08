@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<style>
+  :root { --bg:#1b1e2b; --hi:#2a2e42; --lo:#0f111a; --neon:#00f5ff; --pink:#ff2bd6; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+  body {
+    margin: 0; min-height: 100vh; background: var(--bg);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 32px 24px; font-family: sans-serif; color: #aab0c8;
+  }
+  .logo {
+    width: 130px; height: 130px; border-radius: 50%; background: var(--bg);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 10px 10px 20px var(--lo), -10px -10px 20px var(--hi);
+    margin-bottom: 32px;
+  }
+  .logo svg { width: 60px; height: 60px; filter: drop-shadow(0 0 8px var(--neon)); }
+  h1 {
+    margin: 0 0 6px; font-size: 26px; letter-spacing: 3px; color: var(--neon);
+    text-shadow: 0 0 8px var(--neon), 0 0 22px var(--neon);
+  }
+  .sub { margin: 0 0 36px; font-size: 14px; text-align: center; }
+  .btn {
+    width: 100%; max-width: 300px; padding: 17px; margin: 12px 0; border: 0;
+    border-radius: 20px; background: var(--bg); color: var(--neon);
+    font-size: 16px; font-weight: bold; letter-spacing: 1px;
+    text-shadow: 0 0 8px var(--neon);
+    box-shadow: 7px 7px 14px var(--lo), -7px -7px 14px var(--hi);
+  }
+  .btn.pink { color: var(--pink); text-shadow: 0 0 8px var(--pink); }
+  .btn:active {
+    box-shadow: inset 5px 5px 10px var(--lo), inset -5px -5px 10px var(--hi);
+  }
+  .hint { margin-top: 28px; font-size: 12px; text-align: center; max-width: 280px; }
+</style>
+</head>
+<body>
+  <div class="logo">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#00f5ff" stroke-width="2" stroke-linejoin="round">
+      <path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H9l-5 4V5a1 1 0 0 1 1-1z"/>
+      <circle cx="8.5" cy="10.5" r="0.8" fill="#ff2bd6" stroke="none"/>
+      <circle cx="12.5" cy="10.5" r="0.8" fill="#ff2bd6" stroke="none"/>
+      <circle cx="16.5" cy="10.5" r="0.8" fill="#ff2bd6" stroke="none"/>
+    </svg>
+  </div>
+
+  <h1>NEON BUBBLE</h1>
+  <p class="sub">Bubble mengambang di semua aplikasi</p>
+
+  <button class="btn" onclick="Android.start()">MULAI BUBBLE</button>
+  <button class="btn pink" onclick="Android.stop()">HENTIKAN BUBBLE</button>
+
+  <p class="hint">Saat diminta, aktifkan izin "Tampilkan di atas aplikasi lain", lalu tekan Mulai lagi.</p>
+</body>
+</html>
