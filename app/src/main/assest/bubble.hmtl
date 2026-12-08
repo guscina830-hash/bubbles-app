@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<style>
+  :root { --bg:#1b1e2b; --hi:#2a2e42; --lo:#0f111a; --neon:#00f5ff; --pink:#ff2bd6; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+  html, body { margin: 0; height: 100%; background: transparent; overflow: hidden; font-family: sans-serif; }
+
+  /* ---- bubble kecil ---- */
+  #bubble {
+    position: absolute; inset: 12px; border-radius: 50%; background: var(--bg);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 4px 4px 8px var(--lo), -4px -4px 8px var(--hi);
+  }
+  #bubble:active { box-shadow: inset 3px 3px 6px var(--lo), inset -3px -3px 6px var(--hi); }
+  #bubble svg { width: 26px; height: 26px; filter: drop-shadow(0 0 4px var(--neon)); }
+
+  /* ---- panel ---- */
+  #panel {
+    display: none; position: absolute; inset: 14px; border-radius: 24px; background: var(--bg);
+    padding: 14px; flex-direction: column; gap: 10px;
+    box-shadow: 5px 5px 10px var(--lo), -5px -5px 10px var(--hi);
+  }
+  .head { display: flex; align-items: center; gap: 8px; }
+  .head svg { width: 22px; height: 22px; filter: drop-shadow(0 0 4px var(--neon)); }
+  .title {
+    font-size: 14px; font-weight: bold; letter-spacing: 2px; color: var(--neon);
+    text-shadow: 0 0 6px var(--neon), 0 0 14px var(--neon);
+  }
+  #clock {
+    text-align: center; font-size: 28px; font-weight: bold; color: var(--neon);
+    text-shadow: 0 0 8px var(--neon), 0 0 20px var(--neon);
+    padding: 8px 0; border-radius: 16px;
+    box-shadow: inset 3px 3px 6px var(--lo), inset -3px -3px 6px var(--hi);
+  }
+  .dots { display: flex; justify-content: center; gap: 16px; }
+  .dot {
+    width: 34px; height: 34px; border-radius: 50%; background: var(--bg);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 3px 3px 6px var(--lo), -3px -3px 6px var(--hi);
+  }
+  .dot i { width: 12px; height: 12px; border-radius: 50%; background: var(--c); box-shadow: 0 0 8px 1px var(--c); }
+  .dot.on { box-shadow: inset 3px 3px 6px var(--lo), inset -3px -3px 6px var(--hi); }
+
+  .btn {
+    padding: 10px; border: 0; border-radius: 14px; background: var(--bg);
+    color: var(--neon); font-size: 13px; font-weight: bold; text-shadow: 0 0 6px var(--neon);
+    box-shadow: 4px 4px 8px var(--lo), -4px -4px 8px var(--hi);
+  }
+  .btn.pink { color: var(--pink); text-shadow: 0 0 6px var(--pink); }
+  .btn:active { box-shadow: inset 3px 3px 6px var(--lo), inset -3px -3px 6px var(--hi); }
+  .row { display: flex; gap: 10px; }
+  .row .btn { flex: 1; }
+</style>
+</head>
+<body>
+
+  <div id="bubble">
+    <svg viewBox="0 0 24 24" fill="none" stroke="var(--neon)" stroke-width="2" stroke-linejoin="round">
+      <path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H9l-5 4V5a1 1 0 0 1 1-1z"/>
+      <circle cx="8.5" cy="10.5" r="0.8" fill="#ff2bd6" stroke="none"/>
+      <circle cx="12.5" cy="10.5" r="0.8" fill="#ff2bd6" stroke="none"/>
+      <circle cx="16.5" cy="10.5" r="0.8" fill="#ff2bd6" stroke="none"/>
+    </svg>
+  </div>
+
+  <div id="panel">
+    <div class="head">
+      <svg viewBox="0 0 24 24" fill="none" stroke="var(--neon)" stroke-width="2" stroke-linejoin="round">
+        <path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H9l-5 4V5a1 1 0 0 1 1-1z"/>
+      </svg>
+      <span class="title">NEON BUBBLE</span>
+    </div>
+
+    <div id="clock">--:--:--</div>
+
+    <div class="dots">
+      <div class="dot" data-c="#00f5ff"><i style="--c:#00f5ff"></i></div>
+      <div class="dot" data-c="#ff2bd6"><i style="--c:#ff2bd6"></i></div>
+      <div class="dot" data-c="#39ff14"><i style="--c:#39ff14"></i></div>
+    </div>
+
+    <button class="btn" id="btnApp">BUKA APP</button>
+    <div class="row">
+      <button class="btn" id="btnMin">KECILKAN</button>
+      <button class="btn pink" id="btnClose">TUTUP</button>
+    </div>
+  </div>
+
+<script>
+  var isOpen = false;
+  var bubble = document.getElementById('bubble');
+  var panel = document.getElementById('panel');
+
+  function toggle() {
+    isOpen = !isOpen;
+    bubble.style.display = isOpen ? 'none' : 'flex';
+    panel.style.display = isOpen ? 'flex' : 'none';
+    if (isOpen) Android.resize(260, 300); else Android.resize(76, 76);
+  }
+
+  bubble.addEventListener('click', toggle);
+  document.getElementById('btnMin').addEventListener('click', toggle);
+  document.getElementById('btnApp').addEventListener('click', function () { Android.openApp(); });
+  document.getElementById('btnClose').addEventListener('click', function () { Android.close(); });
+
+  // pilihan warna neon
+  function setColor(c) {
+    document.documentElement.style.setProperty('--neon', c);
+    var dots = document.querySelectorAll('.dot');
+    for (var i = 0; i < dots.length; i++) {
+      dots[i].classList.toggle('on', dots[i].getAttribute('data-c') === c);
+    }
+    try { localStorage.setItem('neon', c); } catch (e) {}
+  }
+  var dots = document.querySelectorAll('.dot');
+  for (var i = 0; i < dots.length; i++) {
+    dots[i].addEventListener('click', function () { setColor(this.getAttribute('data-c')); });
+  }
+  var saved = '#00f5ff';
+  try { saved = localStorage.getItem('neon') || saved; } catch (e) {}
+  setColor(saved);
+
+  // jam
+  function tick() {
+    document.getElementById('clock').textContent = new Date().toLocaleTimeString();
+  }
+  tick();
+  setInterval(tick, 1000);
+</script>
+</body>
+</html>
